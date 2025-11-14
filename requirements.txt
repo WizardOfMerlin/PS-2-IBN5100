@@ -1,0 +1,10 @@
+torch
+torchvision
+torchaudio
+transformers
+sentence-transformers
+scikit-learn
+pandas
+streamlit
+translatepy
+tqdm
