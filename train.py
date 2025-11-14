@@ -7,6 +7,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.metrics import f1_score, classification_report
 import numpy as np
 from tqdm import tqdm
+import argparse
 
 class QueryCategoryDataset(Dataset):
     def __init__(self, queries, categories, labels, encoder):
@@ -177,7 +178,9 @@ def train_model(csv_file, epochs=10, batch_size=64, test_size=0.2):
     return model, encoder, f1
 
 if __name__ == "__main__":
-    # Train the model
-    csv_file = "translated_training_data_5k.csv"  # Your new 5k translated data
-    model, encoder, f1_score = train_model(csv_file)
+    parser = argparse.ArgumentParser(description='Train a query-category relevance model.')
+    parser.add_argument('input_file', help='The input CSV file.')
+    args = parser.parse_args()
+
+    model, encoder, f1_score = train_model(args.input_file)
     print(f"Training complete! F1-Score: {f1_score:.4f}")
